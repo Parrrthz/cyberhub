@@ -34,8 +34,9 @@ const appearance = {
 };
 
 const subscribeToOrigin = () => () => undefined;
-const getServerOrigin = () => false;
-const getBrowserOrigin = () => window.location.hostname === "localhost";
+const isDevelopment = process.env.NODE_ENV === "development";
+const getServerOrigin = () => !isDevelopment;
+const getBrowserOrigin = () => !isDevelopment || window.location.hostname === "localhost";
 
 export default function AuthenticationPanel({ mode }: AuthenticationPanelProps) {
   const correctOrigin = useSyncExternalStore(
@@ -45,7 +46,7 @@ export default function AuthenticationPanel({ mode }: AuthenticationPanelProps) 
   );
 
   useEffect(() => {
-    if (window.location.hostname !== "localhost") {
+    if (isDevelopment && window.location.hostname !== "localhost") {
       const localUrl = new URL(window.location.href);
       localUrl.hostname = "localhost";
       localUrl.pathname = mode === "sign-in" ? "/sign-in" : "/sign-up";
