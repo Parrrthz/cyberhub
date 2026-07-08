@@ -105,29 +105,6 @@ username=wiener&password=REDACTED`}</code>
           </div>
         </section>
 
-        <section className="mt-8 grid gap-5 md:grid-cols-2">
-          <div className="flex aspect-video items-center justify-center rounded-xl border border-dashed border-cyan-300/30 bg-slate-900/70 p-5 text-center">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-wider text-cyan-300">
-                Screenshot placeholder
-              </p>
-              <p className="mt-2 text-sm text-slate-400">
-                Scoped Target site map and filtered HTTP history.
-              </p>
-            </div>
-          </div>
-          <div className="flex aspect-video items-center justify-center rounded-xl border border-dashed border-cyan-300/30 bg-slate-900/70 p-5 text-center">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-wider text-cyan-300">
-                Screenshot placeholder
-              </p>
-              <p className="mt-2 text-sm text-slate-400">
-                Redacted Repeater baseline, modified request, and response evidence.
-              </p>
-            </div>
-          </div>
-        </section>
-
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           <section className="rounded-2xl border border-slate-800 bg-slate-950/85 p-6">
             <h2 className="text-xl font-bold text-white">VAPT relevance</h2>

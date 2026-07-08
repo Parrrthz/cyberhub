@@ -83,17 +83,6 @@ Host: LAB-ID.web-security-academy.net
 Cookie: session=LAB_USER_SESSION
 Accept: application/json`}</code>
             </pre>
-            <div className="flex aspect-video items-center justify-center rounded-xl border border-dashed border-cyan-300/30 bg-slate-900/70 p-5 text-center">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-wider text-cyan-300">
-                  Screenshot placeholder
-                </p>
-                <p className="mt-2 text-sm text-slate-400">
-                  Repeater baseline and modified lab request side by side, with
-                  cookies and identifiers redacted.
-                </p>
-              </div>
-            </div>
           </div>
         </section>
 

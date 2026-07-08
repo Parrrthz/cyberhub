@@ -40,11 +40,14 @@ export default function LearningProgressTracker() {
   if (!topic) return null;
 
   return (
-    <aside className="border-b border-cyan-300/10 bg-[#07100f]/80 px-4 py-5 backdrop-blur-xl sm:px-6">
-      <div className="mx-auto max-w-7xl rounded-xl border border-cyan-300/15 bg-slate-950/60 p-4 shadow-lg shadow-black/20">
-        <div className="mb-4 min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">{topic.role} · {topic.module}</p>
-          <p className="mt-1 truncate text-base font-semibold text-white">{topic.title}</p>
+    <aside className="border-b border-cyan-300/10 bg-[#07100f]/88 px-4 py-5 backdrop-blur-xl sm:px-6">
+      <div className="mx-auto max-w-7xl rounded-2xl border border-cyan-300/15 bg-slate-950/75 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.25)] sm:p-5">
+        <div className="mb-4 flex min-w-0 flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">{topic.role} · {topic.module}</p>
+            <p className="mt-1 truncate text-lg font-semibold text-white">{topic.title}</p>
+          </div>
+          <span className="w-fit rounded-full border border-slate-700 bg-slate-900/80 px-3 py-1 text-xs font-semibold text-slate-300">Lesson workspace</span>
         </div>
         {clerkConfigured ? (
           <SignedInTopicProgress topic={topic} />

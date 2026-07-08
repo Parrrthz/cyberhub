@@ -5,6 +5,7 @@ import "./globals.css";
 
 import Navbar from "../components/Navbar";
 import LearningProgressTracker from "../components/progress/LearningProgressTracker";
+import CodeBlockEnhancer from "../components/ui/CodeBlockEnhancer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,6 +31,7 @@ export default function RootLayout({
     <>
       <Navbar />
       <LearningProgressTracker />
+      <CodeBlockEnhancer />
       {children}
     </>
   );

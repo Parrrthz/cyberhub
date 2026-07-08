@@ -15,11 +15,14 @@ const badgeStyles: Record<SearchResultType, string> = {
 
 export default function SearchResults({ initialQuery }: { initialQuery: string }) {
   const [query, setQuery] = useState(initialQuery);
+  const [typeFilter, setTypeFilter] = useState<SearchResultType | "All">("All");
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const results = useMemo(() => searchCyberHub(query), [query]);
   const featured = useMemo(() => searchIndex.filter((item) => item.type === "Role" || item.title === "Burp Suite" || item.title === "OWASP Top 10").slice(0, 8), []);
-  const visibleResults = query.trim() ? results : featured;
+  const baseResults = query.trim() ? results : featured;
+  const visibleResults = typeFilter === "All" ? baseResults : baseResults.filter((item) => item.type === typeFilter);
+  const filterOptions: Array<SearchResultType | "All"> = ["All", "Lesson", "Lab", "Interview", "Tool", "Role"];
 
   useEffect(() => {
     const focusSearch = (event: KeyboardEvent) => {
@@ -47,7 +50,7 @@ export default function SearchResults({ initialQuery }: { initialQuery: string }
 
   return (
     <div>
-      <form onSubmit={submitSearch} role="search" className="rounded-xl border border-cyan-300/15 bg-slate-950/75 p-2 shadow-2xl shadow-black/25 backdrop-blur-xl">
+      <form onSubmit={submitSearch} role="search" className="sticky top-20 z-20 rounded-xl border border-cyan-300/15 bg-slate-950/90 p-2 shadow-2xl shadow-black/25 backdrop-blur-xl">
         <div className="flex flex-col gap-2 sm:flex-row">
           <label htmlFor="global-search" className="sr-only">Search CyberHub</label>
           <input
@@ -67,17 +70,31 @@ export default function SearchResults({ initialQuery }: { initialQuery: string }
         <p className="px-2 pb-1 pt-2 text-xs text-slate-500">Press / or Ctrl+K to focus search. Results update as you type.</p>
       </form>
 
+      <div className="mt-4 flex flex-wrap gap-2" aria-label="Search category filters">
+        {filterOptions.map((type) => (
+          <button
+            key={type}
+            type="button"
+            onClick={() => setTypeFilter(type)}
+            aria-pressed={typeFilter === type}
+            className={`rounded-full border px-3 py-2 text-xs font-bold transition ${typeFilter === type ? "border-emerald-300/45 bg-emerald-400/15 text-emerald-100" : "border-slate-700 bg-slate-950/70 text-slate-400 hover:border-cyan-300/35 hover:text-cyan-100"}`}
+          >
+            {type}
+          </button>
+        ))}
+      </div>
+
       <div className="mt-8 flex items-end justify-between gap-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">{query.trim() ? "Search results" : "Popular learning paths"}</p>
-          <h2 className="mt-2 text-2xl font-bold text-white">{query.trim() ? `${results.length} result${results.length === 1 ? "" : "s"}` : "Start with a core path"}</h2>
+          <h2 className="mt-2 text-2xl font-bold text-white">{query.trim() ? `${visibleResults.length} result${visibleResults.length === 1 ? "" : "s"}` : "Start with a core path"}</h2>
         </div>
       </div>
 
-      {query.trim() && results.length === 0 ? (
+      {visibleResults.length === 0 ? (
         <section className="mt-6 rounded-xl border border-dashed border-slate-700 bg-slate-950/60 px-6 py-14 text-center">
           <h2 className="text-xl font-bold text-white">No results found</h2>
-          <p className="mt-3 text-sm text-slate-400">Try a broader term such as networking, Linux, SIEM, OWASP, lab, or interview.</p>
+          <p className="mt-3 text-sm text-slate-400">Try a broader term or choose a different category such as Lesson, Lab, Interview, Tool, or Role.</p>
         </section>
       ) : (
         <section className="mt-6 grid gap-4 md:grid-cols-2" aria-live="polite">

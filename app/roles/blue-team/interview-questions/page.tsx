@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CodeBlock, EvidencePlaceholder, ListBlock, SectionCard } from "../_components";
+import { CodeBlock, ListBlock, SectionCard } from "../_components";
 import { blueTeamInterviewQuestions } from "../_content";
 
 export default function BlueTeamInterviewQuestionsPage() {
@@ -18,7 +18,6 @@ export default function BlueTeamInterviewQuestionsPage() {
     <section className="mt-8 rounded-2xl border border-slate-800 bg-slate-950/85 p-6"><h2 className="text-2xl font-bold text-white">Detection logic</h2><div className="mt-5"><CodeBlock label="Interview answer pattern" lines={["1. State the threat hypothesis and required telemetry.", "2. Name decisive fields, source semantics, and collection limitations.", "3. Explain correlation, threshold, severity, and environment context.", "4. Cover tuning, tests, response workflow, and validation.", "5. Measure detection health and analyst outcomes after deployment."]} /></div></section>
 
     <section className="mt-8 rounded-2xl border border-slate-800 bg-slate-950/85 p-6"><h2 className="text-2xl font-bold text-white">Investigation workflow</h2><div className="mt-4"><ListBlock ordered items={["Confirm scope, alert logic, raw evidence, entity, and collection health.", "Establish user, host, network, process, application, and business context.", "Build a UTC timeline and pivot using stable identifiers.", "Test alternate hypotheses, determine scope and impact, and preserve evidence.", "Recommend authorized containment, validate outcome, and improve controls."]} /></div></section>
-    <section className="mt-8 grid gap-5 md:grid-cols-3"><EvidencePlaceholder caption="Raw alert and source evidence" /><EvidencePlaceholder caption="Correlated entity timeline" /><EvidencePlaceholder caption="Disposition and response decision" /></section>
     <section className="mt-8 rounded-2xl border border-emerald-300/20 bg-emerald-400/5 p-6"><h2 className="text-xl font-bold text-white">Practical lab</h2><p className="mt-4 leading-7 text-slate-300">Answer ten random questions aloud. For three scenarios, name the raw events and fields, build the timeline, explain two alternate hypotheses, write detection logic, choose containment criteria, and state confidence plus gaps.</p></section>
 
     <section className="mt-10"><h2 className="text-3xl font-bold text-white">Interview questions and answers</h2><div className="mt-6 space-y-4">{blueTeamInterviewQuestions.map((item, index) => <section key={`${index}-${item.question}`} className="rounded-2xl border border-slate-800 bg-slate-950/85 p-6"><p className="text-sm font-semibold uppercase tracking-wider text-emerald-300">Question {index + 1}</p><h3 className="mt-2 text-lg font-bold text-white">{item.question}</h3><p className="mt-3 leading-7 text-slate-300">{item.answer}</p></section>)}</div></section>

@@ -27,26 +27,6 @@ function ListBlock({ items }: { items: string[] }) {
   );
 }
 
-function ScreenshotPlaceholder({ caption }: { caption: string }) {
-  return (
-    <figure className="overflow-hidden rounded-xl border border-dashed border-cyan-300/30 bg-slate-900/70">
-      <div className="flex aspect-video items-center justify-center bg-[linear-gradient(rgba(34,211,238,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(34,211,238,0.05)_1px,transparent_1px)] bg-[size:24px_24px] px-5 text-center">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-cyan-300">
-            Screenshot placeholder
-          </p>
-          <p className="mt-2 text-sm text-slate-400">
-            Add a redacted screenshot from your own authorized lab session.
-          </p>
-        </div>
-      </div>
-      <figcaption className="border-t border-slate-800 px-4 py-3 text-sm text-slate-300">
-        {caption}
-      </figcaption>
-    </figure>
-  );
-}
-
 export function BurpModulePage({ moduleItem }: { moduleItem: BurpModule }) {
   return (
     <main className="min-h-screen px-6 py-12">
@@ -110,21 +90,6 @@ export function BurpModulePage({ moduleItem }: { moduleItem: BurpModule }) {
             <pre className="overflow-x-auto rounded-xl border border-slate-800 bg-black/60 p-5 text-sm leading-7 text-cyan-200">
               <code>{moduleItem.requestExample.join("\n")}</code>
             </pre>
-          </div>
-        </section>
-
-        <section className="mt-8">
-          <h2 className="text-2xl font-bold text-white">
-            Burp screenshot placeholders
-          </h2>
-          <p className="mt-3 max-w-3xl leading-7 text-slate-400">
-            Capture these views while completing the lab. Redact credentials,
-            tokens, personal data, and customer hostnames before sharing them.
-          </p>
-          <div className="mt-5 grid gap-5 md:grid-cols-3">
-            {moduleItem.screenshots.map((caption) => (
-              <ScreenshotPlaceholder key={caption} caption={caption} />
-            ))}
           </div>
         </section>
 

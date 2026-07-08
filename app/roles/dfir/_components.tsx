@@ -15,10 +15,6 @@ function CodeBlock({ label, lines }: { label: string; lines: string[] }) {
   return <div className="overflow-hidden rounded-xl border border-slate-800 bg-black/60"><p className="border-b border-slate-800 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-cyan-300">{label}</p><pre className="overflow-x-auto p-5 text-sm leading-7 text-cyan-100"><code>{lines.join("\n")}</code></pre></div>;
 }
 
-function ScreenshotPlaceholder({ caption }: { caption: string }) {
-  return <figure className="overflow-hidden rounded-xl border border-dashed border-cyan-300/30 bg-slate-900/70"><div className="flex aspect-video items-center justify-center bg-[linear-gradient(rgba(34,211,238,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(34,211,238,0.04)_1px,transparent_1px)] bg-[size:24px_24px] px-5 text-center"><div><p className="text-sm font-semibold uppercase tracking-wider text-cyan-300">Screenshot placeholder</p><p className="mt-2 text-sm text-slate-400">Add a sanitized screenshot from your own DFIR lab.</p></div></div><figcaption className="border-t border-slate-800 px-4 py-3 text-sm text-slate-300">{caption}</figcaption></figure>;
-}
-
 export function DfirModulePage({ moduleItem }: { moduleItem: DfirModule }) {
   return (
     <main className="min-h-screen px-6 py-12">
@@ -37,8 +33,6 @@ export function DfirModulePage({ moduleItem }: { moduleItem: DfirModule }) {
         <div className="mt-8 grid gap-6 lg:grid-cols-2"><SectionCard title="Commands"><div className="space-y-3">{moduleItem.commands.map((command) => <code key={command} className="block overflow-x-auto rounded-lg border border-slate-800 bg-black/60 p-3 text-sm text-cyan-200">{command}</code>)}</div></SectionCard><SectionCard title="Tools used"><ListBlock items={moduleItem.tools} /></SectionCard></div>
 
         <section className="mt-8 rounded-2xl border border-slate-800 bg-slate-950/85 p-6"><h2 className="text-2xl font-bold text-white">Investigation workflow</h2><ListBlock items={moduleItem.workflow} ordered /></section>
-
-        <section className="mt-8"><h2 className="text-2xl font-bold text-white">DFIR screenshot placeholders</h2><p className="mt-3 max-w-3xl leading-7 text-slate-400">Capture acquisition context, artifact analysis, and findings while completing the lab. Redact secrets, personal data, internal case identifiers, and unrelated evidence before sharing.</p><div className="mt-5 grid gap-5 md:grid-cols-3">{moduleItem.screenshots.map((caption) => <ScreenshotPlaceholder key={caption} caption={caption} />)}</div></section>
 
         <section className="mt-8 rounded-2xl border border-slate-800 bg-slate-950/85 p-6"><h2 className="text-2xl font-bold text-white">Practical lab</h2><div className="mt-5 grid gap-4 md:grid-cols-3">{moduleItem.labs.map((lab, index) => <div key={lab} className="rounded-xl border border-slate-800 bg-slate-900/70 p-5"><p className="text-sm font-semibold uppercase tracking-wider text-emerald-300">Task {index + 1}</p><p className="mt-2 leading-7 text-slate-200">{lab}</p></div>)}</div></section>
 

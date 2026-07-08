@@ -15,10 +15,6 @@ export function CodeBlock({ label, lines }: { label: string; lines: string[] }) 
   return <div className="overflow-hidden rounded-xl border border-slate-800 bg-black/60"><p className="border-b border-slate-800 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-cyan-300">{label}</p><pre className="overflow-x-auto p-5 text-sm leading-7 text-cyan-100"><code>{lines.join("\n")}</code></pre></div>;
 }
 
-export function EvidencePlaceholder({ caption }: { caption: string }) {
-  return <figure className="overflow-hidden rounded-xl border border-dashed border-cyan-300/30 bg-slate-900/70"><div className="flex aspect-video items-center justify-center bg-[linear-gradient(rgba(34,211,238,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(34,211,238,0.04)_1px,transparent_1px)] bg-[size:24px_24px] px-5 text-center"><div><p className="text-sm font-semibold uppercase tracking-wider text-cyan-300">Evidence screenshot placeholder</p><p className="mt-2 text-sm text-slate-400">Add a sanitized capture from your own isolated lab.</p></div></div><figcaption className="border-t border-slate-800 px-4 py-3 text-sm text-slate-300">{caption}</figcaption></figure>;
-}
-
 export function BlueTeamModulePage({ moduleItem }: { moduleItem: BlueTeamModule }) {
   return (
     <main className="min-h-screen px-6 py-12"><article className="mx-auto max-w-7xl">
@@ -38,8 +34,6 @@ export function BlueTeamModulePage({ moduleItem }: { moduleItem: BlueTeamModule 
       <section className="mt-8 rounded-2xl border border-slate-800 bg-slate-950/85 p-6"><h2 className="text-2xl font-bold text-white">Detection logic</h2><p className="mt-3 leading-7 text-slate-400">Treat this as portable rule logic. Confirm local schemas and source semantics before translating it to Sigma, SPL, KQL, EQL, or another backend.</p><div className="mt-5"><CodeBlock label="Rule and tuning notes" lines={moduleItem.detectionLogic} /></div></section>
 
       <section className="mt-8 rounded-2xl border border-slate-800 bg-slate-950/85 p-6"><h2 className="text-2xl font-bold text-white">Investigation workflow</h2><div className="mt-4"><ListBlock items={moduleItem.workflow} ordered /></div></section>
-
-      <section className="mt-8"><h2 className="text-2xl font-bold text-white">Evidence placeholders</h2><div className="mt-5 grid gap-5 md:grid-cols-3"><EvidencePlaceholder caption={`${moduleItem.title}: alert and raw event context`} /><EvidencePlaceholder caption={`${moduleItem.title}: pivots and entity timeline`} /><EvidencePlaceholder caption={`${moduleItem.title}: findings, scope, and disposition`} /></div></section>
 
       <section className="mt-8 rounded-2xl border border-emerald-300/20 bg-emerald-400/5 p-6"><h2 className="text-2xl font-bold text-white">Practical lab</h2><div className="mt-5 grid gap-4 md:grid-cols-3">{moduleItem.labs.map((lab, index) => <div key={lab} className="rounded-xl border border-slate-800 bg-slate-950/75 p-5"><p className="text-sm font-semibold uppercase tracking-wider text-emerald-300">Task {index + 1}</p><p className="mt-2 leading-7 text-slate-200">{lab}</p></div>)}</div></section>
 

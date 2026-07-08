@@ -25,17 +25,6 @@ function CodeBlock({ label, lines }: { label: string; lines: string[] }) {
   );
 }
 
-function ScreenshotPlaceholder({ caption }: { caption: string }) {
-  return (
-    <figure className="overflow-hidden rounded-xl border border-dashed border-cyan-300/30 bg-slate-900/70">
-      <div className="flex aspect-video items-center justify-center bg-[linear-gradient(rgba(34,211,238,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(34,211,238,0.04)_1px,transparent_1px)] bg-[size:24px_24px] px-5 text-center">
-        <div><p className="text-sm font-semibold uppercase tracking-wider text-cyan-300">Screenshot placeholder</p><p className="mt-2 text-sm text-slate-400">Add a sanitized screenshot from your own SOC lab.</p></div>
-      </div>
-      <figcaption className="border-t border-slate-800 px-4 py-3 text-sm text-slate-300">{caption}</figcaption>
-    </figure>
-  );
-}
-
 export function SocModulePage({ moduleItem }: { moduleItem: SocModule }) {
   return (
     <main className="min-h-screen px-6 py-12">
@@ -64,8 +53,6 @@ export function SocModulePage({ moduleItem }: { moduleItem: SocModule }) {
         </div>
 
         <section className="mt-8 rounded-2xl border border-slate-800 bg-slate-950/85 p-6"><h2 className="text-2xl font-bold text-white">Detection logic</h2><div className="mt-5"><CodeBlock label="Rule and tuning notes" lines={moduleItem.detectionLogic} /></div></section>
-
-        <section className="mt-8"><h2 className="text-2xl font-bold text-white">SOC screenshot placeholders</h2><p className="mt-3 max-w-3xl leading-7 text-slate-400">Capture the alert, pivots, and disposition while completing the exercise. Redact tokens, email content, personal data, customer names, and internal infrastructure before sharing.</p><div className="mt-5 grid gap-5 md:grid-cols-3">{moduleItem.screenshots.map((caption) => <ScreenshotPlaceholder key={caption} caption={caption} />)}</div></section>
 
         <section className="mt-8 rounded-2xl border border-slate-800 bg-slate-950/85 p-6"><h2 className="text-2xl font-bold text-white">Practical lab</h2><div className="mt-5 grid gap-4 md:grid-cols-3">{moduleItem.labs.map((lab, index) => <div key={lab} className="rounded-xl border border-slate-800 bg-slate-900/70 p-5"><p className="text-sm font-semibold uppercase tracking-wider text-emerald-300">Task {index + 1}</p><p className="mt-2 leading-7 text-slate-200">{lab}</p></div>)}</div></section>
 

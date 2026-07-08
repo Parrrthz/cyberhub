@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CodeBlock, EvidencePlaceholder, ListBlock, SectionCard } from "../_components";
+import { CodeBlock, ListBlock, SectionCard } from "../_components";
 import { redTeamInterviewQuestions } from "../_supporting";
 
 export default function RedTeamInterviewQuestionsPage() {
@@ -16,7 +16,6 @@ export default function RedTeamInterviewQuestionsPage() {
 
     <section className="mt-8 rounded-2xl border border-slate-800 bg-slate-950/85 p-6"><h2 className="text-2xl font-bold text-white">Methodology</h2><div className="mt-4"><ListBlock ordered items={["Clarify objective, written authority, scope, prohibited actions, data, communications, and stop conditions.", "Select the minimum safe test and define expected operator and defensive evidence.", "Execute only inside scope while maintaining a timestamped log and safety monitoring.", "Compare ground truth with prevention, telemetry, alerting, investigation, and response.", "Clean up, verify restoration, report impact and limitations, assign fixes, and retest."]} /></div></section>
     <section className="mt-8 rounded-2xl border border-slate-800 bg-slate-950/85 p-6"><h2 className="text-2xl font-bold text-white">Detection considerations</h2><div className="mt-5"><CodeBlock label="Answer structure" lines={["objective -> threat hypothesis -> scope and safety", "procedure -> expected telemetry -> observed control outcome", "evidence -> business impact -> limitations", "recommendation -> owner -> validation -> cleanup", "purple-team retest -> measurable improvement"]} /></div></section>
-    <section className="mt-8 grid gap-5 md:grid-cols-3"><EvidencePlaceholder caption="Authorization and operator action" /><EvidencePlaceholder caption="Control and telemetry outcome" /><EvidencePlaceholder caption="Cleanup and report evidence" /></section>
     <section className="mt-8 rounded-2xl border border-red-300/20 bg-red-400/5 p-6"><h2 className="text-xl font-bold text-white">Practical lab</h2><p className="mt-4 leading-7 text-slate-300">Answer ten random questions aloud. For three scenarios, define scope and stop conditions, choose an inert validation, name expected defender telemetry, explain cleanup, and finish with a concise finding plus Purple Team retest.</p></section>
 
     <section className="mt-10"><h2 className="text-3xl font-bold text-white">Interview questions and answers</h2><div className="mt-6 space-y-4">{redTeamInterviewQuestions.map((item, index) => <section key={`${index}-${item.question}`} className="rounded-2xl border border-slate-800 bg-slate-950/85 p-6"><p className="text-sm font-semibold uppercase tracking-wider text-red-300">Question {index + 1}</p><h3 className="mt-2 text-lg font-bold text-white">{item.question}</h3><p className="mt-3 leading-7 text-slate-300">{item.answer}</p></section>)}</div></section>

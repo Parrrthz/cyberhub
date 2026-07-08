@@ -38,6 +38,11 @@ export default function ProgressDashboard({ userId, displayName }: ProgressDashb
     if (recentIncomplete.length > 0) return recentIncomplete;
     return learningTopics.filter((topic) => !completedIds.has(topic.id)).slice(0, 6).map((topic) => topic.id);
   }, [progress]);
+  const completedCount = progress.completedTopicIds.length;
+  const remainingCount = Math.max(learningTopics.length - completedCount, 0);
+  const notesCount = Object.keys(notes.notes).length;
+  const dailyTarget = 3;
+  const todayProgress = Math.min(completedCount, dailyTarget);
 
   const resetAllProgress = () => {
     if (!resetArmed) {
@@ -52,9 +57,36 @@ export default function ProgressDashboard({ userId, displayName }: ProgressDashb
   return (
     <main className="min-h-screen px-6 py-12">
       <section className="mx-auto max-w-7xl">
-        <p className="text-sm font-semibold uppercase tracking-wider text-emerald-300">Personal learning space</p>
-        <h1 className="mt-3 text-4xl font-bold text-white md:text-5xl">Welcome, {displayName}</h1>
-        <p className="mt-4 max-w-3xl leading-7 text-slate-300">Continue your CyberHub learning path and review progress stored privately in this browser.</p>
+        <div className="rounded-2xl border border-emerald-300/15 bg-[linear-gradient(135deg,rgba(16,185,129,0.10),rgba(8,15,16,0.75)_50%,rgba(34,211,238,0.07))] p-6 sm:p-8">
+          <p className="text-sm font-semibold uppercase tracking-wider text-emerald-300">Personal learning space</p>
+          <h1 className="mt-3 text-4xl font-bold text-white md:text-5xl">Welcome, {displayName}</h1>
+          <p className="mt-4 max-w-3xl leading-7 text-slate-300">Continue your CyberHub learning path and review progress stored privately in this browser.</p>
+          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["Completed", completedCount, "topics"],
+              ["Remaining", remainingCount, "topics"],
+              ["Bookmarks", progress.bookmarkedTopicIds.length, "saved"],
+              ["Notes", notesCount, "written"],
+            ].map(([label, value, suffix]) => (
+              <div key={label} className="rounded-xl border border-white/8 bg-black/20 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{label}</p>
+                <p className="mt-2 text-2xl font-bold text-white">{value} <span className="text-sm font-medium text-slate-500">{suffix}</span></p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          <section className="rounded-2xl border border-cyan-300/15 bg-slate-950/80 p-6">
+            <div className="flex items-center justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Today&apos;s goal</p><h2 className="mt-2 text-xl font-bold text-white">Complete {dailyTarget} lessons</h2></div><span className="text-2xl font-bold text-cyan-100">{todayProgress}/{dailyTarget}</span></div>
+            <div className="mt-5 h-2.5 overflow-hidden rounded-full bg-slate-900" role="progressbar" aria-label="Today's learning goal" aria-valuemin={0} aria-valuemax={dailyTarget} aria-valuenow={todayProgress}><div className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-300" style={{ width: `${Math.round((todayProgress / dailyTarget) * 100)}%` }} /></div>
+          </section>
+          <section className="rounded-2xl border border-emerald-300/15 bg-slate-950/80 p-6">
+            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-300">Latest activity</p>
+            <h2 className="mt-2 text-xl font-bold text-white">Your learning record is active</h2>
+            <p className="mt-3 text-sm leading-6 text-slate-400">{progress.recentlyViewedTopicIds.length > 0 ? `${progress.recentlyViewedTopicIds.length} recently viewed lessons are ready to continue.` : "Open any lesson to begin building your recent activity."}</p>
+          </section>
+        </div>
 
         <div className="mt-10 grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
           <ProgressSummary progress={progress} />
