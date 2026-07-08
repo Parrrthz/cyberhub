@@ -1,0 +1,27 @@
+import Link from "next/link";
+import AuthenticationPanel from "@/components/auth/AuthenticationPanel";
+
+const clerkConfigured = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+
+export default function SignInPage() {
+  return (
+    <main className="flex min-h-[calc(100vh-5rem)] items-center justify-center px-6 py-12">
+      <section className="w-full max-w-md">
+        <div className="mb-6 text-center">
+          <p className="text-sm font-semibold uppercase tracking-wider text-cyan-300">Welcome back</p>
+          <h1 className="mt-3 text-3xl font-bold text-white">Login to CyberHub</h1>
+          <p className="mt-3 leading-7 text-slate-400">Continue your learning path and track progress in this browser.</p>
+        </div>
+        {clerkConfigured ? (
+          <AuthenticationPanel mode="sign-in" />
+        ) : (
+          <div className="rounded-2xl border border-amber-300/20 bg-amber-400/5 p-6 text-center">
+            <h2 className="font-bold text-white">Clerk keys required</h2>
+            <p className="mt-3 text-sm leading-6 text-slate-300">Add your Clerk publishable and secret keys to <code className="text-cyan-200">.env.local</code>, then restart the development server.</p>
+          </div>
+        )}
+        <Link href="/roles" className="mt-6 block text-center text-sm font-semibold text-slate-400 transition hover:text-cyan-200">Continue learning without signing in</Link>
+      </section>
+    </main>
+  );
+}

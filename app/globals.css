@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050807;
+  --foreground: #e5edf0;
+  --surface: rgba(9, 15, 16, 0.84);
+  --surface-soft: rgba(12, 21, 22, 0.68);
+  --surface-strong: rgba(4, 9, 10, 0.94);
+  --line: rgba(103, 232, 249, 0.14);
+  --line-strong: rgba(52, 211, 153, 0.42);
+  --cyan: #67e8f9;
+  --emerald: #6ee7b7;
+  --muted: #9aa9ad;
 }
 
 @theme inline {
@@ -12,15 +20,230 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(34, 211, 238, 0.12), transparent 28rem),
+    radial-gradient(circle at 88% 16%, rgba(16, 185, 129, 0.09), transparent 30rem),
+    linear-gradient(180deg, #050807 0%, #071010 42%, #050807 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(103, 232, 249, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(103, 232, 249, 0.04) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(to bottom, black 0%, rgba(0, 0, 0, 0.62) 58%, transparent 96%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(5, 8, 7, 0.42), transparent 20%, transparent 80%, rgba(5, 8, 7, 0.42)),
+    radial-gradient(circle at 50% -15%, rgba(110, 231, 183, 0.08), transparent 35rem);
+}
+
+::selection {
+  background: rgba(110, 231, 183, 0.28);
+  color: #f8fffd;
+}
+
+:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 3px;
+}
+
+a {
+  text-underline-offset: 4px;
+}
+
+main {
+  position: relative;
+}
+
+main > section:first-child,
+main > article:first-child {
+  padding-top: clamp(2.75rem, 5vw, 4.5rem);
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+main :where(h1) {
+  max-width: 22ch;
+  letter-spacing: 0;
+  line-height: 1.05;
+  text-wrap: balance;
+  text-shadow: 0 0 36px rgba(103, 232, 249, 0.08);
+}
+
+main :where(h2, h3) {
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+main :where(p, li) {
+  text-wrap: pretty;
+}
+
+main :where(article > p:first-child, section > p:first-child).uppercase {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(110, 231, 183, 0.26);
+  background: rgba(6, 78, 59, 0.22);
+  padding: 0.42rem 0.78rem;
+  color: #a7f3d0;
+  box-shadow:
+    0 0 28px rgba(16, 185, 129, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+main :where(section, article, a)[class*="rounded-2xl"][class*="border"],
+main :where(section, article, a)[class*="rounded-lg"][class*="border"],
+main div[class*="rounded-2xl"][class*="border"] {
+  border-color: var(--line);
+  background-image:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 42%),
+    linear-gradient(180deg, var(--surface), rgba(4, 9, 10, 0.72));
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(14px);
+}
+
+main :where(section, article)[class*="rounded-2xl"][class*="border"] > h2:first-child,
+main :where(section, article)[class*="rounded-lg"][class*="border"] > h2:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+main :where(section, article)[class*="rounded-2xl"][class*="border"] > h2:first-child::before,
+main :where(section, article)[class*="rounded-lg"][class*="border"] > h2:first-child::before {
+  content: "";
+  width: 3px;
+  height: 1.2em;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--emerald), var(--cyan));
+  box-shadow: 0 0 16px rgba(52, 211, 153, 0.3);
+}
+
+main :where(span, p)[class*="rounded-full"][class*="border"] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    0 8px 22px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+main :where(a.rounded-lg, a.rounded-xl, a.rounded-2xl) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+main :where(a.rounded-lg, a.rounded-xl, a.rounded-2xl)::after {
+  content: "";
+  position: absolute;
+  inset: auto 12% 0;
+  z-index: -1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(110, 231, 183, 0.72), transparent);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+main :where(a.rounded-lg, a.rounded-xl, a.rounded-2xl):hover {
+  border-color: var(--line-strong);
+  box-shadow:
+    0 26px 80px rgba(0, 0, 0, 0.32),
+    0 0 38px rgba(16, 185, 129, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transform: translateY(-3px);
+}
+
+main :where(a.rounded-lg, a.rounded-xl, a.rounded-2xl):hover::after {
+  opacity: 1;
+}
+
+pre {
+  scrollbar-color: rgba(103, 232, 249, 0.3) rgba(4, 9, 10, 0.8);
+}
+
+pre[class*="rounded"],
+div[class*="overflow-hidden"][class*="bg-black"] {
+  border-color: rgba(103, 232, 249, 0.18) !important;
+  background:
+    linear-gradient(180deg, rgba(7, 15, 16, 0.98), rgba(2, 6, 7, 0.98)) !important;
+  box-shadow:
+    0 20px 54px rgba(0, 0, 0, 0.3),
+    inset 3px 0 0 rgba(52, 211, 153, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+pre code {
+  display: block;
+  min-width: max-content;
+  white-space: pre;
+  color: #b9f6e3 !important;
+  font-family: var(--font-geist-mono), Consolas, monospace;
+}
+
+code.block {
+  border-color: rgba(103, 232, 249, 0.18) !important;
+  background: linear-gradient(180deg, rgba(7, 15, 16, 0.98), rgba(2, 6, 7, 0.98)) !important;
+  color: #b9f6e3 !important;
+  font-family: var(--font-geist-mono), Consolas, monospace;
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.25),
+    inset 2px 0 0 rgba(103, 232, 249, 0.32);
+}
+
+input {
+  color-scheme: dark;
+}
+
+input::placeholder {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
